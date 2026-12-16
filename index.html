@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tour Navigator</title>
+<meta name="description" content="Navigatore di programmi di viaggio in stile aeronautico: waypoint, orari, impegni, rotte alternative.">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tour Nav">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"><div class="wrap"><p class="muted">Caricamento Tour Navigator…</p></div></div>
+<div id="modal" hidden></div>
+<div id="toast" hidden></div>
+<script src="lib/leaflet.js"></script>
+<script src="lib/leaflet-rotate.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+<script src="nav.js"></script>
+<script src="io.js"></script>
+<script src="sync.js"></script>
+</body>
+</html>

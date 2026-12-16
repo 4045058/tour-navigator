@@ -1,0 +1,33 @@
+TOUR NAVIGATOR – come metterlo online e installarlo sui telefoni
+=================================================================
+
+1. PUBBLICARE L'APP (una volta sola, gratis, con il tuo account GitHub)
+   a. Su github.com: "+" in alto a destra → New repository → nome: tour-navigator → Public → Create.
+   b. Nella pagina del repository: "uploading an existing file" → trascina TUTTO il contenuto
+      di questa cartella (anche la cartella "lib") → Commit changes.
+   c. Settings → Pages → Source: "Deploy from a branch" → Branch: main, cartella / (root) → Save.
+   d. Dopo 1-2 minuti l'app è su:  https://TUO-NOME-GITHUB.github.io/tour-navigator/
+
+2. INSTALLARE SUI TELEFONI CON IL QR
+   - Apri l'indirizzo sopra dal PC → Impostazioni → "Installa sul telefono": compare il QR.
+   - iPhone: inquadra con la Fotocamera → Safari → Condividi → "Aggiungi alla schermata Home".
+   - Android: inquadra → Chrome → menu ⋮ → "Installa app".
+   - Alla prima navigazione consenti l'accesso alla posizione.
+
+3. SINCRONIZZAZIONE TRA PC E TELEFONI
+   - github.com → Settings → Developer settings → Personal access tokens → Tokens (classic)
+     → Generate new token → spunta solo "gist" → Generate → copia il token.
+   - Nell'app sul PC: Impostazioni → Sincronizzazione cloud → incolla il token → Salva e sincronizza.
+   - Sui telefoni (dopo averli installati): sul PC premi "QR per collegare un telefono"
+     e inquadralo dal telefono. Il QR contiene il token: non fotografarlo e non condividerlo.
+
+4. GMAIL (facoltativo, per trovare biglietti e prenotazioni)
+   Impostazioni → Gmail: le istruzioni per creare il Client ID Google sono lì.
+   Senza Client ID puoi comunque incollare il testo di un'email o caricare un file .eml.
+
+5. AGGIORNAMENTI
+   Per pubblicare una nuova versione ricarica i file cambiati nello stesso repository:
+   i telefoni la prendono alla successiva apertura con rete.
+
+Servizi usati (gratuiti, senza chiave): mappe OpenStreetMap/CARTO, percorsi OSRM
+(routing.openstreetmap.de), ricerca indirizzi Nominatim. Niente traffico in tempo reale.
