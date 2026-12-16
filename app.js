@@ -1,6 +1,6 @@
 /* Tour Navigator – nucleo: dati, utilità, viste Home / Viaggio / Modifica tappa */
 'use strict';
-const APPV = '1.2.0';
+const APPV = '1.2.1';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-5);
@@ -48,7 +48,7 @@ let DB = { trips: [] };
 let S = { radius: 60, tiles: 'light', voice: true, orient: 'trk', sim: false, ghToken: '', gistId: '', gClientId: '', mailAccounts: [] };
 try { const d = JSON.parse(localStorage.getItem('tn_db')); if (d && Array.isArray(d.trips)) DB = d; } catch (e) { }
 try { Object.assign(S, JSON.parse(localStorage.getItem('tn_set')) || {}); } catch (e) { }
-if ((S.v || 0) < 2) { S.tiles = 'light'; S.v = 2; try { localStorage.setItem('tn_set', JSON.stringify(S)); } catch (e) { } }
+if ((S.v || 0) < 3) { if (S.tiles !== 'dark' && S.tiles !== 'topo') S.tiles = 'light'; S.v = 3; try { localStorage.setItem('tn_set', JSON.stringify(S)); } catch (e) { } }
 function persist() { try { localStorage.setItem('tn_db', JSON.stringify(DB)); } catch (e) { toast('Memoria del telefono piena: ' + e.message); } }
 function saveSet() { try { localStorage.setItem('tn_set', JSON.stringify(S)); } catch (e) { } }
 function touch(t) { t.updatedAt = Date.now(); persist(); if (window.Sync) Sync.schedule(); }
@@ -89,13 +89,15 @@ function header(title, back, right = '') { return `<header class="bar">${back ? 
 const typeOpts = sel => TYPES.map(([k, , l]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${esc(l)}</option>`).join('');
 const modeOpts = sel => Object.entries(MODES).map(([k, m]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${esc(m.l)}</option>`).join('');
 function tileLayer() {
+  // mappe gratuite senza chiave: OpenStreetMap (chiara e notte) e OpenTopoMap
   const T = {
-    dark: ['https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', '© OpenStreetMap © CARTO'],
-    light: ['https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', '© OpenStreetMap © CARTO'],
-    osm: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '© OpenStreetMap']
-  }[S.tiles] || [];
-  if (!T[0]) return tileLayer.call(null, S.tiles = 'light');
-  return L.tileLayer(T[0], { maxZoom: 19, subdomains: 'abcd', attribution: T[1] });
+    light: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '© OpenStreetMap', 19, ''],
+    osm: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '© OpenStreetMap', 19, ''],
+    topo: ['https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', '© OpenStreetMap © OpenTopoMap', 17, ''],
+    dark: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '© OpenStreetMap', 19, 'tiles-dark']
+  }[S.tiles] || null;
+  if (!T) { S.tiles = 'light'; return tileLayer(); }
+  return L.tileLayer(T[0], { maxZoom: 19, maxNativeZoom: T[2], subdomains: 'abc', attribution: T[1], className: T[3] });
 }
 /* marker unico: stesso cerchio numerato su tutte le mappe; stato = todo | done | prev | next */
 function mkIcon(n, state = 'todo', opt = false) {
@@ -178,7 +180,7 @@ VIEWS.trip = id => {
 function drawTripMap(t) {
   const el = $('#tmap'); if (!el || !window.L) return;
   if (tmap) { tmap.remove(); tmap = null; }
-  tmap = L.map(el, { zoomControl: false, attributionControl: true }); tileLayer().addTo(tmap);
+  tmap = L.map(el, { zoomControl: false, attributionControl: true, rotateControl: false }); tileLayer().addTo(tmap);
   const pts = t.wps.filter(hasPos);
   if (!pts.length) { tmap.setView([45.46, 9.19], 4); return; }
   const ll = pts.map(w => [w.lat, w.lon]);
@@ -286,7 +288,7 @@ VIEWS.wpt = (tid, wid) => {
   };
   setTimeout(() => {
     if (emap) { emap.remove(); emap = null; emk = null; }
-    emap = L.map('emap'); tileLayer().addTo(emap);
+    emap = L.map('emap', { rotateControl: false }); tileLayer().addTo(emap);
     const ref = hasPos(w) ? w : t.wps.find(hasPos);
     if (hasPos(w)) { emap.setView([w.lat, w.lon], 16); setMk(w.lat, w.lon); w._moved = false; } else emap.setView(ref ? [ref.lat, ref.lon] : [45.46, 9.19], ref ? 13 : 4);
     emap.on('click', e => setMk(e.latlng.lat, e.latlng.lng));

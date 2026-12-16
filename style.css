@@ -131,3 +131,5 @@ label.chk input{width:22px;min-height:22px;height:22px;accent-color:var(--mag)}
 .ctrls .gm{color:var(--blue)}
 @media(min-width:900px){.nav{grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto minmax(0,1fr)}.hud-top{grid-column:1/-1}.hud-bot{border-top:0;border-left:1px solid var(--line);align-content:start}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.ctrls{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:380px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.tiles-dark{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}

@@ -433,7 +433,7 @@ ACT.navMenu = async () => {
     <p class="muted small">La simulazione percorre la strada calcolata come se fossi in movimento: serve a vedere dal PC come funziona la guida in tempo reale. Sul telefono, senza simulazione, la posizione è quella del GPS.</p>
     <label class="chk"><input type="checkbox" id="mSim" ${S.sim ? 'checked' : ''}> Posizione manuale: tocca la mappa per spostarti</label>
     <label for="mClk">Ora simulata (vuoto = ora reale)</label><input id="mClk" type="datetime-local" value="${Nav.simBase ? isoOf(Nav.now()) + 'T' + hhmm(Nav.now()) : ''}">
-    <label for="mTiles">Mappa</label><select id="mTiles"><option value="light" ${S.tiles === 'light' ? 'selected' : ''}>Chiara (consigliata)</option><option value="osm" ${S.tiles === 'osm' ? 'selected' : ''}>OpenStreetMap standard</option><option value="dark" ${S.tiles === 'dark' ? 'selected' : ''}>Notte</option></select>
+    <label for="mTiles">Mappa</label><select id="mTiles"><option value="light" ${S.tiles === 'light' || S.tiles === 'osm' ? 'selected' : ''}>Stradale (OpenStreetMap)</option><option value="topo" ${S.tiles === 'topo' ? 'selected' : ''}>Topografica</option><option value="dark" ${S.tiles === 'dark' ? 'selected' : ''}>Notte</option></select>
     <p class="muted small">Per cambiare una tappa esci dalla navigazione e apri la pagina Modifica: qui i dati sono protetti.</p>`,
     [{ label: 'Esci dalla navigazione', value: 'exit' }, { label: 'Applica', pri: true, value: m => ({ sim: $('#mSim', m).checked, clk: $('#mClk', m).value, tiles: $('#mTiles', m).value }) }]);
   if (v === 'exit') return go('trip/' + Nav.t.id);

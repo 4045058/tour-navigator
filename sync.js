@@ -75,13 +75,13 @@ VIEWS.settings = () => {
 
   <div class="card" style="margin-top:12px"><h3>Navigazione</h3>
   <label for="sRad">Raggio di arrivo al waypoint (metri, a piedi)</label><input id="sRad" type="number" min="15" max="500" value="${S.radius}">
-  <label for="sTiles">Mappa</label><select id="sTiles"><option value="dark" ${S.tiles === 'dark' ? 'selected' : ''}>Notte (scura)</option><option value="light" ${S.tiles === 'light' ? 'selected' : ''}>Giorno (chiara)</option><option value="osm" ${S.tiles === 'osm' ? 'selected' : ''}>OpenStreetMap standard</option></select>
+  <label for="sTiles">Mappa</label><select id="sTiles"><option value="light" ${S.tiles === 'light' || S.tiles === 'osm' ? 'selected' : ''}>Stradale (OpenStreetMap)</option><option value="topo" ${S.tiles === 'topo' ? 'selected' : ''}>Topografica</option><option value="dark" ${S.tiles === 'dark' ? 'selected' : ''}>Notte</option></select>
   <label class="chk"><input type="checkbox" id="sSim" ${S.sim ? 'checked' : ''}> Modalità simulazione (posizione con un tocco sulla mappa, per provare dal PC)</label>
   <div class="actions"><button data-act="navSave">Salva</button></div></div>
 
   <div class="card" style="margin-top:12px"><h3>Dati</h3>
   <div class="actions"><button data-act="bkExp">Esporta backup (JSON)</button><button data-act="bkSample">Ricarica viaggio di esempio</button></div>
-  <p class="muted small">Tour Navigator ${APPV} · mappe © OpenStreetMap e CARTO · percorsi OSRM (routing.openstreetmap.de) · ricerca indirizzi Nominatim.</p></div>
+  <p class="muted small">Tour Navigator ${APPV} · mappe © OpenStreetMap e OpenTopoMap · percorsi OSRM (routing.openstreetmap.de) · ricerca indirizzi Nominatim.</p></div>
   </main>`;
   Sync.set(Sync.state, Sync.msg);
   if (deferredInstall) $('#instBox').innerHTML = '<button class="pri" data-act="install">Installa su questo dispositivo</button>';
